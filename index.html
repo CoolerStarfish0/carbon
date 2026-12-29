@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carbon — Your local Windows assistant</title>
+<meta name="description" content="Download Carbon for Windows. Control Blender, play short sequences in Minecraft Java single-player and open apps with everyday commands.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23141718'/%3E%3Cpath d='M25 10a11 11 0 1 0 0 12' stroke='%23c0f377' stroke-width='4' fill='none'/%3E%3Ccircle cx='16' cy='16' r='2.7' fill='%23c0f377'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#131617;--text:#585f61;--line:#e4e6e5;--lime:#c0f377}
+html{scroll-behavior:smooth;scroll-padding-top:42px}
+body{margin:0;color:var(--ink);font:16px/1.6 "Segoe UI Variable Text","Segoe UI",-apple-system,BlinkMacSystemFont,Arial,sans-serif;background:white;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:4px}button{font:inherit;color:inherit;cursor:pointer}
+a,button,summary{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid #63962c;outline-offset:5px}
+.wrap{width:min(1190px,89%);margin:auto}
+header{border-bottom:1px solid #edf0ed}
+nav,nav div,.brand,.repo,.cta,footer .wrap,.label,.platform,.tabbar,.demo,.copy{display:flex;align-items:center}
+nav,footer .wrap,.demo{justify-content:space-between}
+nav{height:83px}
+nav a,.brand,.cta{text-decoration:none}
+.brand{font-size:25px;line-height:1;font-weight:690;letter-spacing:-1px;gap:9px}
+svg{display:block;flex-shrink:0}
+.brand svg{height:34px;width:34px}
+nav div{gap:36px;font-weight:540;font-size:14px;color:#434948}
+nav a:hover:not(.brand),footer a:hover{color:#548028}
+.repo{gap:8px;font-size:14px;padding:8px 15px;border-radius:22px;border:1px solid #dfe3df;color:var(--ink)}
+.hero{overflow:hidden;position:relative}
+.hero .wrap{padding:clamp(72px,7vw,114px) 0 clamp(80px,8.5vw,120px);display:grid;grid-template-columns:40.8% 55%;align-items:center;gap:4.2%}
+.label{font-size:12px;letter-spacing:1.55px;font-weight:680;line-height:1.4;text-transform:uppercase;gap:10px;color:#4e5651}
+.label i{display:block;width:8px;height:8px;border-radius:20px;background:#77b836;box-shadow:0 0 0 4px #edf9dd;margin:0 3px}
+h1,h2,h3,p,figure,ol{margin:0}
+h1,h2,h3,.brand{font-family:"Segoe UI Variable Display","Segoe UI",Arial,sans-serif}
+h1{font-size:clamp(56px,6.32vw,86px);font-weight:650;letter-spacing:-.068em;line-height:1.01;margin:23px 0 24px}
+h1 span{white-space:nowrap}h1 em{font-style:normal;position:relative;display:inline-block}
+h1 em:after{content:'';position:absolute;inset:auto 0 4% 2%;height:13%;border-radius:100% 20% 65% 25%;transform:rotate(-2deg);z-index:-1;background:var(--lime)}
+p{color:var(--text)}
+.hero p{font-size:clamp(17px,1.43vw,20px);line-height:1.55;max-width:415px;letter-spacing:-.28px}
+.cta{display:inline-flex;margin:32px 0 15px;gap:13px;font-size:16px;font-weight:600;letter-spacing:-.2px;line-height:1.4;color:white;background:var(--ink);border-radius:14px;padding:18px 24px;transition:transform .18s,box-shadow .18s}
+.cta:hover{transform:translateY(-2px);box-shadow:0 9px 22px #19261328}
+.cta svg:last-child{margin-left:7px;color:var(--lime)}
+.platform{font-size:13px;color:#606866;gap:9px;flex-wrap:wrap}
+.platform b{font-weight:400;color:#939996}
+figure{position:relative}
+figure:before,figure:after{content:"";position:absolute;inset:-28% -30%;z-index:-2;pointer-events:none}
+figure:before{background:radial-gradient(closest-side,#d9f9ae98 10%,#e0f9ba6b 65%,transparent)}
+figure:after{background-image:radial-gradient(#91a48677 .85px,transparent 1.1px);background-size:16px 16px;mask-image:radial-gradient(closest-side,#000 64%,transparent 99%);z-index:-1}
+figure img{display:block;width:100%;height:auto;border-radius:13px;box-shadow:0 0 0 6px #ffffffd9,0 0 0 7px #dce5d2,0 28px 44px -12px #20370d32,0 8px 20px -4px #101e0821}
+section.content{border-top:1px solid var(--line);padding:74px 0 84px}
+h2{font-size:clamp(35px,3.8vw,52px);font-weight:630;line-height:1.13;letter-spacing:-.055em}
+h3{font-size:22px;letter-spacing:-.7px;font-weight:620;line-height:1.3}
+ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:6.5%;margin-top:42px}
+li{position:relative}li>span{display:grid;place-items:center;background:#e6f9ca;border-radius:50%;font-weight:650;font-size:15px;width:37px;height:37px;margin-bottom:19px;border:1px solid #d5efae}
+li:not(:last-child):after{content:"";position:absolute;top:18px;left:54px;width:calc(100% - 32px);border-top:1px dashed #cbd4c8}
+li p{margin-top:11px;font-size:16px}
+strong{font-weight:620;color:#242b28}
+#skills,.faq{display:grid;grid-template-columns:31% 1fr;gap:9%}
+aside p{margin-top:18px;max-width:320px}
+.tabbar{gap:6px;flex-wrap:wrap;margin-bottom:24px}
+.tabbar button{font-weight:570;font-size:14px;padding:9px 17px;border-radius:28px;border:none;background:#f1f3f1}
+.tabbar button:hover,.copy:hover{background:#e8f4dc}
+.tabbar [aria-pressed=true],.tabbar [aria-pressed=true]:hover{background:#191c1c;color:white}
+.demo{background:#f6f8f6;padding:14px 15px 14px 20px;border:1px solid #e8ebe7;border-radius:15px;gap:12px;margin:9px 0}
+code{font:14px/1.6 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.copy{border:1px solid #d9e0d9;background:white;border-radius:9px;justify-content:center;flex:none;height:35px;min-width:60px;font-size:13px;font-weight:560}
+article p{margin:20px 0 0}
+kbd{display:inline-block;padding:0 5px;border:1px solid #d8ded8;border-bottom-width:2px;border-radius:5px;color:#323832;font-size:14px;line-height:1.48}
+details{border-bottom:1px solid var(--line);padding:21px 0}details:first-child{padding-top:5px}
+summary{font-size:18px;font-weight:570;letter-spacing:-.35px;list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font:24px/1.1 Arial;font-weight:400;color:#6b746c}details[open] summary:after{content:"−"}
+details p{padding:13px 15px 3px 0}
+footer{border-top:1px solid var(--line);padding:38px 0}
+footer .brand{font-size:20px}footer .brand svg{width:26px;height:26px}footer span{font-size:14px;color:var(--text)}
+@media(max-width:980px){
+.hero .wrap{grid-template-columns:43% 52%;gap:5%}h1{font-size:5.95vw}nav div{gap:21px}
+#skills,.faq{grid-template-columns:31% 1fr;gap:5%}ol{gap:4%}.tabbar button{padding:8px 12px}}
+@media(max-width:780px){
+nav{height:68px}nav div a:not(.repo){display:none}nav div a[href="#setup"]{display:block}.brand{font-size:22px}.repo{padding:7px 12px}
+.hero .wrap{display:flex;flex-direction:column;text-align:center;padding:56px 0 64px;gap:57px}
+.label,.platform{justify-content:center}.hero p{margin:auto;max-width:480px}h1{font-size:clamp(48px,11vw,74px);margin:20px 0}figure{width:96%;max-width:570px}
+.cta{margin-top:25px}.hero p{font-size:17px}
+section.content{padding:52px 0}
+#skills,.faq,ol{grid-template-columns:1fr;gap:30px}
+li{padding-left:54px}li>span{position:absolute;top:-3px;left:0}li:not(:last-child):after{display:none}
+ol{margin-top:34px}li p{margin-top:6px}
+aside p{max-width:520px}.demo{padding:12px}.tabbar button{font-size:13px;padding:8px 12px}
+summary{font-size:17px}footer .wrap{gap:15px;flex-wrap:wrap}
+}
+@media(max-width:390px){nav div a[href="#setup"]{display:none}.platform{font-size:12px;gap:6px}.cta{padding:17px 19px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cta{transition:none}}
+</style>
+</head>
+<body id="top">
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><symbol id="logo" viewBox="0 0 34 34"><path d="M28.5 9.5A13.5 13.5 0 1 0 28.5 24.5" stroke="currentColor" stroke-width="5.4" fill="none"/><circle cx="17.2" cy="17" r="3.3" fill="currentColor"/></symbol></svg>
+<header><nav class="wrap" aria-label="Main">
+<a class="brand" href="#top"><svg aria-hidden="true"><use href="#logo"/></svg>Carbon</a>
+<div><a href="#setup">Get started</a><a href="#skills">Skills</a><a href="#faq">FAQ</a>
+<a class="repo" href="https://github.com/CoolerStarfish0/carbon">GitHub <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></a>
+</div></nav></header>
+<main>
+<section class="hero"><div class="wrap">
+<div><div class="label"><i></i>Windows preview &nbsp; / &nbsp; v0.1.0</div>
+<h1>Your PC, in<br><span>your <em>words.</em></span></h1>
+<p>Carbon is a local desktop assistant. Create a Blender animation, move through your Minecraft world, or open apps with a few words.</p>
+<a class="cta" href="./Carbon.exe" download="Carbon.exe"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="currentColor"><path d="M0 0h8.4v8.4H0zm9.6 0H18v8.4H9.6zM0 9.6h8.4V18H0zm9.6 0H18V18H9.6z"/></svg>Download for Windows
+<svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M10 2v11m-5-5 5 5 5-5M3 14v3h14v-3"/></svg></a>
+<div class="platform">Windows 10 / 11 x64 <b>·</b> 125 KB <b>·</b> <a href="./SHA256.txt">SHA-256</a></div>
+</div>
+<figure><img alt="Carbon on Windows with Blender, Minecraft and Desktop shortcuts and a message box." src="./carbon.png" width="1100" height="734"></figure>
+</div></section>
+<section class="wrap content" id="setup">
+<h2>Get started in three steps</h2>
+<ol>
+<li><span>1</span><h3>Download Carbon</h3><p>Save <a href="./Carbon.exe" download="Carbon.exe">Carbon.exe</a> in a folder you’ll keep. It runs as a single file. This early build is unsigned, so review any Windows warnings before opening it.</p></li>
+<li><span>2</span><h3>Choose a skill</h3><p>Open Carbon and select <strong>Skills</strong>. Try “Open Calculator” first. For Blender and Minecraft, you’ll need your own installed copy of each app.</p></li>
+<li><span>3</span><h3>Send your command</h3><p>Pick an example, edit it and press <kbd>Enter</kbd>. For keyboard and mouse control, switch to the target window and press <kbd>F8</kbd> to begin. Press <kbd>Esc</kbd> to stop.</p></li>
+</ol></section>
+<section id="skills" class="wrap content">
+<aside><h2>Try a command</h2><p>Copy a command into Carbon. Built-in skills work without an AI model.</p></aside>
+<div>
+<div class="tabbar" role="group" aria-label="Example commands" hidden></div>
+<article data-name="Blender">
+<div class="demo"><code>Make a bouncing blue ball in Blender</code></div>
+<div class="demo"><code>Add a ball in Blender</code></div>
+<p><strong>Make</strong> saves a new scene in Documents → Carbon → Blender. Open the project and press Space to play. Use <strong>Settings → Locate Blender</strong> to select a desktop or portable Blender 4 or 5 executable if the Store version blocks background work.</p>
+<p><strong>Add</strong> inserts a mesh in an open scene. Hover over the 3D viewport in Object Mode and press <kbd>F8</kbd>. Live editing uses Blender’s English F3 search menu.</p>
+</article>
+<article data-name="Minecraft">
+<div class="demo"><code>In Minecraft, walk forward for 3 seconds, turn right, then jump</code></div>
+<div class="demo"><code>Explore in Minecraft for 15 seconds</code></div>
+<p>Use <strong>Minecraft Java single-player</strong> with an English window title. Review the steps, return to a safe spot in your world, close menus and press <kbd>F8</kbd> within 90 seconds. <kbd>Esc</kbd> or switching windows stops control.</p>
+<p>Use a backup world for testing. These experimental controls send timed keyboard and mouse input. Exploration uses small screen samples to detect stalls. Carbon can’t spot cliffs, lava or enemies. Mining and placing can change your world.</p>
+</article>
+<article data-name="Desktop">
+<div class="demo"><code>Open Calculator</code></div>
+<div class="demo"><code>Open Downloads</code></div>
+<p>Open supported Windows apps and folders, including Notepad, Paint, File Explorer and Documents. Use the microphone to dictate one message and review it before sending.</p>
+</article>
+<article data-name="Chat">
+<div class="demo"><code>What models do I have?</code></div>
+<div class="demo"><code>Explain how keyframes work in Blender</code></div>
+<p>For conversation, start <a href="https://ollama.com/">Ollama</a> with a local model. If you need one, run <code>ollama pull qwen3.5:2b</code> in a terminal to download it. In Carbon, open <strong>Settings → Refresh</strong> and select your model.</p>
+</article>
+</div></section>
+<section class="wrap content faq" id="faq"><aside><h2>Questions</h2></aside>
+<div>
+<details><summary>What do I need to run Carbon?</summary><p>A 64-bit Windows 10 or 11 PC with .NET Framework 4.8. No installer, account or model download is required for built-in commands. Carbon doesn’t include Blender, Minecraft or Ollama.</p></details>
+<details><summary>When does Carbon control my keyboard and mouse?</summary><p>Only after you request a supported live action and press F8 in the right window. Keep that app focused. Press Esc to interrupt the task. Minecraft support is limited to short single-player sequences and exploration for up to 60 seconds.</p></details>
+<details><summary>Where does my data go?</summary><p>Carbon stores preferences and recent chats on your PC. You can turn off history or clear it in Settings. Optional chat uses Ollama on your machine. Minecraft exploration compares small screen samples in memory and discards them.</p></details>
+<details><summary>How can I verify the download?</summary><p>Run <code>Get-FileHash .\Carbon.exe</code> in PowerShell in the download folder. Compare the result with the <a href="./SHA256.txt">published SHA-256</a>. This checks that the bytes match. The preview has no publisher signature.</p></details>
+<details><summary>Can I use Carbon on a Mac?</summary><p>Windows is the first release. Versions for Apple silicon and Intel Macs are planned.</p></details>
+</div></section>
+</main>
+<footer><div class="wrap"><a class="brand" href="#top"><svg aria-hidden="true"><use href="#logo"/></svg>Carbon</a><span>v0.1.0 &nbsp; · &nbsp; <a href="https://github.com/CoolerStarfish0/carbon">GitHub</a> &nbsp; · &nbsp; <a href="#top">Back to top ↑</a></span></div></footer>
+<script>
+const bar=document.querySelector('.tabbar'), pages=[...document.querySelectorAll('article')];
+bar.hidden=false;
+function selectPage(i){
+  pages.forEach((page,n)=>{page.hidden=n!==i;bar.children[n].setAttribute('aria-pressed',String(i===n))});
+}
+pages.forEach((page,i)=>{
+  const btn=document.createElement('button');
+  btn.textContent=page.dataset.name;
+  btn.onclick=()=>selectPage(i);
+  bar.append(btn);
+});
+selectPage(0);
+document.querySelectorAll('.demo').forEach(item=>{
+  const btn=document.createElement('button'),code=item.querySelector('code');
+  btn.className='copy';btn.textContent='Copy';btn.setAttribute('aria-live','polite');
+  btn.onclick=async()=>{
+    try{await navigator.clipboard.writeText(code.textContent);btn.textContent='Copied'}
+    catch{const range=document.createRange();range.selectNodeContents(code);const s=getSelection();s.removeAllRanges();s.addRange(range);btn.textContent='Ctrl+C'}
+    setTimeout(()=>btn.textContent='Copy',1700);
+  };
+  item.append(btn);
+});
+</script>
+</body>
+</html>
