@@ -4,6 +4,8 @@
 
 Carbon is a local Windows assistant for Blender, Minecraft Java single-player, and common desktop shortcuts. Its built-in commands run without an AI model.
 
+**0.1.1** improves quick F8 and Esc taps, shows which way you’ll turn before running a sequence, and accounts for time spent processing commands between movement steps.
+
 ![Carbon for Windows showing Blender, Minecraft and desktop skills](carbon.png)
 
 ## First run
